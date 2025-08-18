@@ -1,0 +1,149 @@
+/* ========== Base ========== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root{
+  --bg: #0f1223;
+  --card: #121632;
+  --text: #e9ecff;
+  --muted: #b9c0ff;
+  --accent: #5b7cfa;
+  --accent-2: #7ad7ff;
+  --border: #22274c;
+  --shadow: 0 10px 30px rgba(0,0,0,.25);
+  --radius: 14px;
+}
+html, body { height: 100%; }
+body {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Light mode (toggled by .light) */
+body.light{
+  --bg: #f6f7ff;
+  --card: #ffffff;
+  --text: #1d2242;
+  --muted: #5a628d;
+  --accent: #2747ff;
+  --accent-2: #0aa3d5;
+  --border: #e6e8fb;
+}
+
+/* ========== Header / Nav ========== */
+.header {
+  position: sticky; top: 0; z-index: 999;
+  background: linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,0));
+  backdrop-filter: blur(8px);
+}
+.nav {
+  max-width: 1000px; margin: 0 auto; padding: 14px 18px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.brand { font-weight: 800; letter-spacing: .3px; }
+.nav-links { list-style: none; display: flex; gap: 18px; }
+.nav-links a {
+  text-decoration: none; color: var(--text); opacity: .9;
+  padding: 6px 10px; border-radius: 8px; transition: .2s;
+}
+.nav-links a:hover { background: rgba(91,124,250,.15); }
+#theme-toggle {
+  border: 0; background: transparent; color: var(--text);
+  padding: 8px 10px; border-radius: 10px; cursor: pointer;
+}
+
+/* ========== Layout ========== */
+.container {
+  max-width: 1000px; margin: 28px auto; padding: 0 16px 40px;
+  display: grid; gap: 22px;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+}
+.section-title {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 1.25rem; margin-bottom: 14px;
+}
+
+/* ========== Intro ========== */
+.intro {
+  display: grid; grid-template-columns: 120px 1fr; gap: 18px; align-items: center;
+}
+.avatar {
+  width: 120px; height: 120px; border-radius: 50%;
+  object-fit: cover; border: 3px solid var(--accent);
+}
+.name { font-size: 1.8rem; line-height: 1.2; }
+.tagline { color: var(--accent-2); font-weight: 600; margin-top: 4px; }
+.bio { margin-top: 12px; color: var(--muted); }
+.actions { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  text-decoration: none; border-radius: 10px; padding: 10px 14px; font-weight: 600;
+  border: 1px solid var(--border);
+}
+.btn.primary{ background: var(--accent); color: #fff; border-color: transparent; }
+.btn.outline{ color: var(--text); background: transparent; }
+
+/* ========== Projects ========== */
+.project + .project { margin-top: 12px; }
+.project-head { display:flex; align-items:center; justify-content:space-between; }
+.project-desc { color: var(--muted); margin-top: 6px; }
+.meta { margin-top: 8px; display: grid; gap: 6px; }
+.meta li { list-style: none; color: var(--text); opacity: .9; }
+.meta span { color: var(--muted); }
+
+/* ========== Skills ========== */
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chips li {
+  list-style: none; background: rgba(91,124,250,.15);
+  border: 1px solid var(--border);
+  padding: 8px 12px; border-radius: 999px; font-weight: 600;
+}
+
+/* ========== Contact ========== */
+.muted { color: var(--muted); margin-bottom: 12px; }
+.contact-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px;
+}
+.contact-item {
+  display: flex; gap: 12px; align-items: center; text-decoration: none;
+  color: var(--text); padding: 12px; border: 1px dashed var(--border); border-radius: 12px;
+}
+.contact-item .label { font-weight: 700; }
+.contact-item .value { color: var(--muted); }
+
+/* ========== Footer ========== */
+.footer {
+  text-align: center; color: var(--muted); font-size: .95rem; padding: 14px;
+}
+
+/* ========== Smooth scroll ========== */
+html { scroll-behavior: smooth; }
+
+/* ========== Responsive ========== */
+@media (max-width: 640px){
+  .intro { grid-template-columns: 1fr; text-align: center; }
+  .actions { justify-content: center; }
+}
+
+/* ========== Print (A4, hide nav; crisp resume) ========== */
+@media print {
+  :root{
+    --bg:#fff; --card:#fff; --text:#000; --muted:#444; --border:#ddd; --accent:#000; --accent-2:#000;
+    --shadow:none;
+  }
+  body { background:#fff; }
+  .header { display:none !important; }
+  .container { max-width: 800px; margin: 0 auto; padding: 0; }
+  .card { box-shadow:none; border:1px solid var(--border); padding:16px; }
+  .btn, .contact-item { border:1px solid var(--border); }
+  .footer { color:#333; }
+  @page { size: A4; margin: 12mm; }
+}

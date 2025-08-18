@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Srinath A V — Portfolio</title>
+  <meta name="description" content="Single-page resume portfolio of Srinath A V: projects, skills, contact." />
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="script.js"></script>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- Sticky Header (hidden when printing) -->
+  <header class="header">
+    <nav class="nav">
+      <div class="brand">Srinath A V</div>
+      <ul class="nav-links">
+        <li><a href="#intro">Intro</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button id="theme-toggle" aria-label="Toggle theme"><i class="fa-solid fa-moon"></i></button>
+    </nav>
+  </header>
+
+  <!-- Page Container -->
+  <main class="container">
+
+    <!-- Intro / Hero (resume header) -->
+    <section id="intro" class="card intro">
+      <img src="assets/images/profile.jpg" alt="Srinath A V" class="avatar" />
+      <div class="intro-text">
+        <h1 class="name">Srinath A V</h1>
+        <p class="tagline">Aspiring Data Engineer • Problem Solver • Tech Enthusiast</p>
+
+        <div class="actions">
+          <a class="btn primary" href="assets/resume.sriupdated.pdf" download>
+            <i class="fa-solid fa-file-arrow-down"></i> Download Resume
+          </a>
+          <a class="btn outline" href="https://www.linkedin.com/in/srinath-a-v-15a352236" target="_blank" rel="noopener">
+            <i class="fa-brands fa-linkedin"></i> LinkedIn
+          </a>
+        </div>
+
+        <p class="bio">
+          I’m an enthusiastic learner who enjoys building practical solutions with clean code and strong fundamentals. 
+          I’ve worked on a Digital Library System, a Fashion Rentals platform, and a C++ puzzle game—each sharpening my skills 
+          in data handling, problem solving, and user-centric design.
+        </p>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="card">
+      <h2 class="section-title"><i class="fa-solid fa-diagram-project"></i> Projects</h2>
+
+      <article class="project">
+        <div class="project-head">
+          <h3>📚 Digital Library System</h3>
+        </div>
+        <p class="project-desc">
+          A system to manage books, members, lending, and returns with clean data models and simple workflows.
+        </p>
+        <ul class="meta">
+          <li><span>Stack:</span> Python / SQL (or your chosen DB) / HTML-CSS</li>
+          <li><span>Focus:</span> CRUD, indexing, efficient queries</li>
+        </ul>
+        <!-- Add your repo/live links when ready -->
+        <!-- <div class="links"><a href="#" class="link">GitHub</a><a href="#" class="link">Live</a></div> -->
+      </article>
+
+      <article class="project">
+        <div class="project-head">
+          <h3>👗 Fashion Rentals</h3>
+        </div>
+        <p class="project-desc">
+          A web app to browse, rent, and manage outfits. Built to feel like a real product with auth and database integration.
+        </p>
+        <ul class="meta">
+          <li><span>Stack:</span> Flask / SQLite or Postgres / HTML-CSS-JS</li>
+          <li><span>Focus:</span> Auth, forms, validations, deployment readiness</li>
+        </ul>
+      </article>
+
+      <article class="project">
+        <div class="project-head">
+          <h3>🧩 Puzzle Game (C++)</h3>
+        </div>
+        <p class="project-desc">
+          A logic-based interactive puzzle leveraging data structures for performance and clean gameplay mechanics.
+        </p>
+        <ul class="meta">
+          <li><span>Stack:</span> C++ / STL</li>
+          <li><span>Focus:</span> Algorithms, DS (stacks/queues/maps), clean OOP design</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="card">
+      <h2 class="section-title"><i class="fa-solid fa-screwdriver-wrench"></i> Skills</h2>
+      <ul class="chips">
+        <li>Python</li>
+        <li>SQL</li>
+        <li>C</li>
+        <li>C++</li>
+        <li>Data Structures</li>
+      </ul>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="card">
+      <h2 class="section-title"><i class="fa-solid fa-envelope"></i> Contact</h2>
+      <p class="muted">Prefer email or LinkedIn. Form optional for now.</p>
+      <div class="contact-grid">
+        <a class="contact-item" href="mailto:youremail@example.com">
+          <i class="fa-solid fa-paper-plane"></i>
+          <div>
+            <div class="label">Email</div>
+            <div class="value">srinathav751@gmail.com</div>
+          </div>
+        </a>
+        <a class="contact-item" href="https://www.linkedin.com/in/srinath-a-v-15a352236" target="_blank" rel="noopener">
+          <i class="fa-brands fa-linkedin"></i>
+          <div>
+            <div class="label">LinkedIn</div>
+            <div class="value">linkedin.com/in/srinath-a-v-15a352236</div>
+          </div>
+        </a>
+      </div>
+      <!-- If you want the working email form later, we can plug in EmailJS. -->
+    </section>
+
+    <!-- Footer (auto-updates year) -->
+    <footer class="footer">
+      <span id="year"></span> © Srinath A V. All rights reserved.
+    </footer>
+
+  </main>
+</body>
+</html>
